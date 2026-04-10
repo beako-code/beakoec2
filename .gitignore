@@ -1,0 +1,17 @@
+# Terraform state (very sensitive)
+*.tfstate
+*.tfstate.*
+
+# Terraform cache
+.terraform/
+
+# Sensitive variable files
+terraform.tfvars
+*.tfvars
+
+# Crash logs
+crash.log
+
+# CLI config
+.terraformrc
+terraform.rc
