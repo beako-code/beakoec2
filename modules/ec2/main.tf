@@ -1,6 +1,7 @@
+# This is the SG
 resource "aws_security_group" "nginx_sg" {
   name        = "nginx_sg"
-  description = "Allow HTTP and SSH"
+  description = "Allow HTTP and HTTPS"
 
   ingress {
     from_port   = 80
@@ -10,8 +11,8 @@ resource "aws_security_group" "nginx_sg" {
   }
 
   ingress {
-    from_port   = 22
-    to_port     = 22
+    from_port   = 443
+    to_port     = 443
     protocol    = "tcp"
     cidr_blocks = ["0.0.0.0/0"]
   }
@@ -22,11 +23,9 @@ resource "aws_security_group" "nginx_sg" {
     protocol    = "-1"
     cidr_blocks = ["0.0.0.0/0"]
   }
-
- lifecycle {
-    create_before_destroy = true
- }
 }
+
+# This is my instance
 
 resource "aws_instance" "beako-nginx" {
   ami           = var.ami_id
@@ -140,6 +139,8 @@ HTML
 
 }
 
+# This is EBS
+
 resource "aws_ebs_volume" "extra" {
   availability_zone = aws_instance.nginx.availability_zone
   size              = var.volume_size
@@ -153,6 +154,7 @@ resource "aws_ebs_volume" "extra" {
  }
 }
 
+# This is the volume attachment
 
 resource "aws_volume_attachment" "attach" {
   device_name = "/dev/xvdf"
