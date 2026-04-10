@@ -9,7 +9,7 @@ This project provisions an AWS EC2 instance running an Nginx web server using Te
 
 When applied, Terraform will
 
-* Create a security group allowing HTTP (80) and SSH (22)
+* Create a security group
 * Launch an EC2 instance
 * Install and start Nginx automatically
 * Create and attach an EBS volume
